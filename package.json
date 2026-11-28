@@ -1,6 +1,6 @@
 {
 	"name": "dupin-qr",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"private": false,
 	"description": "Generate QR codes locally from Dupin search",
 	"keywords": [
@@ -41,6 +41,7 @@
 		}
 	},
 	"dependencies": {
+		"fflate": "0.8.3",
 		"nayuki-qr-code-generator": "1.8.0"
 	}
 }

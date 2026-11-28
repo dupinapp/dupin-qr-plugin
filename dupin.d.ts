@@ -1,4 +1,9 @@
 declare module 'dupin' {
+	export class DupinError extends Error {
+		readonly code: string;
+		readonly scope?: string;
+		readonly description?: string;
+	}
 	export interface Item {
 		title: string;
 		subtitle?: string;

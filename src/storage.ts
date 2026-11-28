@@ -10,8 +10,16 @@ export async function clearStoredImages(): Promise<void> {
 	} while (before);
 }
 
-export async function storeQrImage(type: string, payload: string, image: Uint8Array): Promise<string | undefined> {
+export async function storeQrImages(
+	type: string,
+	payload: string,
+	displayImage: Uint8Array,
+	clipboardImage: Uint8Array,
+): Promise<{ displayHandle?: string; clipboardHandle?: string }> {
 	await clearStoredImages();
-	const record = await storage.put({ type, payload }, { blobs: [image] });
-	return record.blobs[0]?.handle;
+	const record = await storage.put({ type, payload }, { blobs: [displayImage, clipboardImage] });
+	return {
+		displayHandle: record.blobs[0]?.handle,
+		clipboardHandle: record.blobs[1]?.handle,
+	};
 }

@@ -1,6 +1,6 @@
 # QR Code Generator for Dupin
 
-Generate a local QR code from Dupin with `qr <type> <content>`. Typing `qr` shows help. QR data and images stay on the device; the extension makes no network requests and declares no network capability. It asks for storage to display its TIFF image and clipboard write to copy the image from its action.
+Generate a local QR code from Dupin with `qr <type> <content>`. Typing `qr` shows help. QR data and images stay on the device; the extension makes no network requests and declares no network capability. It stores a TIFF for Dupin's preview and a PNG for clipboard copying.
 
 ## Commands
 
@@ -25,7 +25,7 @@ dupin ext check .
 dupin ext test .
 ```
 
-The release workflow rebuilds and bundles `dist/main.js`, checks TypeScript, and publishes an installable `.tgz` asset whenever a `v*` tag is pushed. The only runtime dependency is [`nayuki-qr-code-generator`](https://github.com/nayuki/QR-Code-generator), version 1.8.0, MIT licensed. UTF-8 payloads use ECI assignment 26 so scanners know how to decode Japanese and other UTF-8 content. A small in-package uncompressed 1-bit TIFF encoder produces the image format Dupin's image viewer accepts.
+The release workflow rebuilds and bundles `dist/main.js`, checks TypeScript, and publishes an installable `.tgz` asset whenever a `v*` tag is pushed. Runtime dependencies are [`nayuki-qr-code-generator`](https://github.com/nayuki/QR-Code-generator) 1.8.0 and [`fflate`](https://github.com/101arrowz/fflate) 0.8.3, both MIT licensed. UTF-8 payloads use ECI assignment 26 so scanners know how to decode Japanese and other UTF-8 content. In-package 1-bit encoders produce a TIFF for Dupin's preview and a PNG for Dupin's clipboard API.
 
 Wi-Fi payload fields follow [ZXing's documented Wi-Fi QR format](https://github.com/zxing/zxing/wiki/Barcode-Contents#wi-fi-network-config-android-ios-11), including escaping `\\`, `;`, `,`, `:` and `"`.
 
@@ -34,7 +34,7 @@ Wi-Fi payload fields follow [ZXing's documented Wi-Fi QR format](https://github.
 - `src/main.ts`: Dupin search result, image copy action and orchestration.
 - `src/command.ts` and `src/wifi.ts`: command and Wi-Fi payload parsing and validation.
 - `src/qr.ts`: QR matrix generation with UTF-8 ECI.
-- `src/tiff.ts`: TIFF image encoding.
+- `src/raster.ts`, `src/tiff.ts` and `src/png.ts`: shared QR raster, TIFF preview and PNG clipboard image.
 - `src/storage.ts`: image blob lifecycle in Dupin storage.
 - `dist/main.js`: bundled guest module Dupin loads.
 - `fixtures/`: help, payload, clipboard text-copy and input-validation replays.
