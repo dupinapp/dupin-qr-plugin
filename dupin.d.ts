@@ -5,7 +5,7 @@ declare module 'dupin' {
 		text?: string;
 		image?: string;
 		detail?: { image?: string; markdown?: string };
-		actions?: { title: string; run: string; data?: unknown }[];
+		actions?: ({ title: string; run: string; data?: unknown } | { title: string; copy: string })[];
 	}
 	export interface SearchContext { limit: number }
 	export const storage: {

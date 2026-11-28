@@ -14,7 +14,7 @@ qr wifi --ssid "Hidden network" --password "secret" --security WPA --hidden
 
 Wi-Fi options are `--ssid` (required), `--password`, `--security WPA|WEP|nopass` (defaults to `WPA`) and `--hidden`. WPA/WEP requires a password; `nopass` forbids one. Put values with spaces in single or double quotes. Backslash escapes the next character outside single quotes. Wi-Fi payload escaping covers `\\`, `;`, `,`, `:` and `"`.
 
-The result displays the QR image and its payload. Enter copies the payload. Choose **Copy QR image** to put the QR picture on the clipboard. Clipboard image copying needs the extension's `clipboard:write` permission; image display needs `storage`.
+The result displays the QR image and its payload. Enter copies the QR image. Choose **Copy payload** to copy the URL, text or Wi-Fi string. Image copying needs the extension's `clipboard:write` permission; image display needs `storage`.
 
 ## Build and check
 

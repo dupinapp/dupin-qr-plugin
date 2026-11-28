@@ -1,6 +1,6 @@
 {
 	"fixture": 1,
-	"description": "Creates QR images and payloads for text, URLs and Wi-Fi, including UTF-8 and escaped Wi-Fi values.",
+	"description": "Enter copies each QR image; the Copy payload action copies its encoded contents.",
 	"environment": {
 		"now": "2026-11-28T00:00:00Z",
 		"seed": 1,
@@ -48,10 +48,6 @@
 					{
 						"actions": [
 							{
-								"copy": "こんにちは Dupin",
-								"title": "Copy"
-							},
-							{
 								"run": {
 									"action": "copyImage",
 									"data": {
@@ -59,11 +55,15 @@
 									}
 								},
 								"title": "Copy QR image"
+							},
+							{
+								"copy": "こんにちは Dupin",
+								"title": "Copy payload"
 							}
 						],
 						"detail": {
 							"image": "dddcae3f53c45f711c95cc8100a80ac1ef86af031116ada1473a33721f667dc6",
-							"markdown": "Payload encoded in this QR code. Press Enter to copy it.\n\n```text\nこんにちは Dupin\n```"
+							"markdown": "Press Enter to copy the QR image. Choose Copy payload to copy its contents.\n\n```text\nこんにちは Dupin\n```"
 						},
 						"id": "#0",
 						"image": "dddcae3f53c45f711c95cc8100a80ac1ef86af031116ada1473a33721f667dc6",
@@ -81,15 +81,7 @@
 			}
 		},
 		{
-			"activate": "Copy",
-			"expect": {
-				"effect": {
-					"copy": "こんにちは Dupin"
-				}
-			}
-		},
-		{
-			"activate": "Copy",
+			"activate": "Copy payload",
 			"expect": {
 				"effect": {
 					"copy": "こんにちは Dupin"
@@ -103,10 +95,6 @@
 					{
 						"actions": [
 							{
-								"copy": "WIFI:T:WPA;S:Cafe\\; WiFi\\: 5G;P:p\\,ass\\\"word;H:true;;",
-								"title": "Copy"
-							},
-							{
 								"run": {
 									"action": "copyImage",
 									"data": {
@@ -114,11 +102,15 @@
 									}
 								},
 								"title": "Copy QR image"
+							},
+							{
+								"copy": "WIFI:T:WPA;S:Cafe\\; WiFi\\: 5G;P:p\\,ass\\\"word;H:true;;",
+								"title": "Copy payload"
 							}
 						],
 						"detail": {
 							"image": "e9ea11b046804d79d13250384a7dcf338a44c4b6d81a5800856ac72ae87cf175",
-							"markdown": "Payload encoded in this QR code. Press Enter to copy it.\n\n```text\nWIFI:T:WPA;S:Cafe\\; WiFi\\: 5G;P:p\\,ass\\\"word;H:true;;\n```"
+							"markdown": "Press Enter to copy the QR image. Choose Copy payload to copy its contents.\n\n```text\nWIFI:T:WPA;S:Cafe\\; WiFi\\: 5G;P:p\\,ass\\\"word;H:true;;\n```"
 						},
 						"id": "#0",
 						"image": "e9ea11b046804d79d13250384a7dcf338a44c4b6d81a5800856ac72ae87cf175",
@@ -142,10 +134,6 @@
 					{
 						"actions": [
 							{
-								"copy": "WIFI:T:WPA;S:Cafe\\; WiFi;P:p\\,ass\\\"word;H:true;;",
-								"title": "Copy"
-							},
-							{
 								"run": {
 									"action": "copyImage",
 									"data": {
@@ -153,11 +141,15 @@
 									}
 								},
 								"title": "Copy QR image"
+							},
+							{
+								"copy": "WIFI:T:WPA;S:Cafe\\; WiFi;P:p\\,ass\\\"word;H:true;;",
+								"title": "Copy payload"
 							}
 						],
 						"detail": {
 							"image": "27c15364e92fe06bc950381f5a172cf2fdc3d17570bcac458f53ca5b0d61ed22",
-							"markdown": "Payload encoded in this QR code. Press Enter to copy it.\n\n```text\nWIFI:T:WPA;S:Cafe\\; WiFi;P:p\\,ass\\\"word;H:true;;\n```"
+							"markdown": "Press Enter to copy the QR image. Choose Copy payload to copy its contents.\n\n```text\nWIFI:T:WPA;S:Cafe\\; WiFi;P:p\\,ass\\\"word;H:true;;\n```"
 						},
 						"id": "#0",
 						"image": "27c15364e92fe06bc950381f5a172cf2fdc3d17570bcac458f53ca5b0d61ed22",
@@ -181,10 +173,6 @@
 					{
 						"actions": [
 							{
-								"copy": "WIFI:T:nopass;S:Guest;;",
-								"title": "Copy"
-							},
-							{
 								"run": {
 									"action": "copyImage",
 									"data": {
@@ -192,11 +180,15 @@
 									}
 								},
 								"title": "Copy QR image"
+							},
+							{
+								"copy": "WIFI:T:nopass;S:Guest;;",
+								"title": "Copy payload"
 							}
 						],
 						"detail": {
 							"image": "4917c039bb24fcd24549f06b985626dd47c38ee422f862505a980f187727a4f8",
-							"markdown": "Payload encoded in this QR code. Press Enter to copy it.\n\n```text\nWIFI:T:nopass;S:Guest;;\n```"
+							"markdown": "Press Enter to copy the QR image. Choose Copy payload to copy its contents.\n\n```text\nWIFI:T:nopass;S:Guest;;\n```"
 						},
 						"id": "#0",
 						"image": "4917c039bb24fcd24549f06b985626dd47c38ee422f862505a980f187727a4f8",

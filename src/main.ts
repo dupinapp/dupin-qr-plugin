@@ -37,13 +37,15 @@ function qrItem(type: string, description: string, payload: string, handle: stri
 	return {
 		title: `${type.toUpperCase()} QR Code`,
 		subtitle: description,
-		text: payload,
 		image: handle,
 		detail: {
 			image: handle,
-			markdown: `Payload encoded in this QR code. Press Enter to copy it.\n\n\`\`\`text\n${payload}\n\`\`\``,
+			markdown: `Press Enter to copy the QR image. Choose Copy payload to copy its contents.\n\n\`\`\`text\n${payload}\n\`\`\``,
 		},
-		actions: [{ title: 'Copy QR image', run: 'copyImage', data: { handle } }],
+		actions: [
+			{ title: 'Copy QR image', run: 'copyImage', data: { handle } },
+			{ title: 'Copy payload', copy: payload },
+		],
 	};
 }
 
