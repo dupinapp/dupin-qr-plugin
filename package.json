@@ -1,6 +1,6 @@
 {
 	"name": "dupin-qr",
-	"version": "0.1.3",
+	"version": "1.0.0",
 	"private": false,
 	"description": "Generate QR codes locally from Dupin search",
 	"keywords": [
