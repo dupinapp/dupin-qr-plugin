@@ -10,5 +10,5 @@
 		"skipLibCheck": true,
 		"allowImportingTsExtensions": true
 	},
-	"include": ["src/**/*.ts", "rolldown.config.ts", "dupin.d.ts"]
+	"include": ["src/**/*.ts", "dupin.d.ts"]
 }
