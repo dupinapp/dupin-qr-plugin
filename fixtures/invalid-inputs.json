@@ -20,13 +20,13 @@
 					{
 						"actions": [
 							{
-								"copy": "qr text こんにちは",
+								"copy": "qr text Hello from Dupin",
 								"title": "Copy"
 							}
 						],
 						"id": "#0",
-						"subtitle": "type が不明です。text、url、wifi のいずれかを指定してください。例: qr text こんにちは",
-						"title": "QRを作成できません"
+						"subtitle": "Unknown type. Choose text, url, or wifi. Example: qr text Hello",
+						"title": "QR could not be created"
 					}
 				],
 				"selected": 0
@@ -39,13 +39,13 @@
 					{
 						"actions": [
 							{
-								"copy": "qr text こんにちは",
+								"copy": "qr text Hello from Dupin",
 								"title": "Copy"
 							}
 						],
 						"id": "#0",
-						"subtitle": "URLは http:// または https:// で始まる有効なURLを入力してください。",
-						"title": "QRを作成できません"
+						"subtitle": "Enter a valid URL beginning with http:// or https://.",
+						"title": "QR could not be created"
 					}
 				],
 				"selected": 0
@@ -58,13 +58,13 @@
 					{
 						"actions": [
 							{
-								"copy": "qr text こんにちは",
+								"copy": "qr text Hello from Dupin",
 								"title": "Copy"
 							}
 						],
 						"id": "#0",
-						"subtitle": "Wi-FiのSSIDは必須です。例: qr wifi --ssid \"Cafe WiFi\" --password \"secret\"",
-						"title": "QRを作成できません"
+						"subtitle": "Wi-Fi SSID is required. Example: qr wifi --ssid \"Cafe WiFi\" --password \"secret\"",
+						"title": "QR could not be created"
 					}
 				],
 				"selected": 0
@@ -77,13 +77,13 @@
 					{
 						"actions": [
 							{
-								"copy": "qr text こんにちは",
+								"copy": "qr text Hello from Dupin",
 								"title": "Copy"
 							}
 						],
 						"id": "#0",
-						"subtitle": "WPA Wi-Fiにはパスワードが必要です。公開ネットワークの場合は --security nopass を指定してください。",
-						"title": "QRを作成できません"
+						"subtitle": "WPA Wi-Fi requires a password. For an open network, use --security nopass.",
+						"title": "QR could not be created"
 					}
 				],
 				"selected": 0
@@ -96,13 +96,13 @@
 					{
 						"actions": [
 							{
-								"copy": "qr text こんにちは",
+								"copy": "qr text Hello from Dupin",
 								"title": "Copy"
 							}
 						],
 						"id": "#0",
-						"subtitle": "nopass のとき --password は指定しません。",
-						"title": "QRを作成できません"
+						"subtitle": "Do not provide --password when using nopass.",
+						"title": "QR could not be created"
 					}
 				],
 				"selected": 0

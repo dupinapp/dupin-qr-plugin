@@ -13,23 +13,23 @@ export async function search(query: string, _ctx: SearchContext): Promise<Item[]
 	try {
 		command = parseCommand(input);
 	} catch (error) {
-		return [errorItem(error instanceof Error ? error.message : '入力を確認してください。')];
+		return [errorItem(error instanceof Error ? error.message : 'Please check your input.')];
 	}
 	if (utf8Length(command.payload) > MAX_PAYLOAD_BYTES) {
-		return [errorItem('入力が長すぎます。QRにできるのはUTF-8で1,800バイトまでです。')];
+		return [errorItem('Input is too long. QR codes support up to 1,800 UTF-8 bytes.')];
 	}
 
 	try {
 		const matrix = makeQr(command.payload);
 		const handle = await storeQrImage(command.type, command.payload, encodeTiff(matrix));
-		if (!handle) return [errorItem('QR画像を保存できませんでした。もう一度お試しください。')];
+		if (!handle) return [errorItem('Could not save the QR image. Please try again.')];
 		return [qrItem(command.type, command.description, command.payload, handle)];
 	} catch (error) {
 		const message = error instanceof Error ? error.message : '';
 		if (/code length|overflow|too large/i.test(message)) {
-			return [errorItem('QRに格納できる長さを超えました。入力を短くしてください。')];
+			return [errorItem('Payload exceeds QR capacity. Shorten the input.')];
 		}
-		return [errorItem('QR画像を作成できませんでした。入力形式と storage の許可を確認してください。')];
+		return [errorItem('Could not create the QR image. Check the input and storage permission.')];
 	}
 }
 
@@ -41,7 +41,7 @@ function qrItem(type: string, description: string, payload: string, handle: stri
 		image: handle,
 		detail: {
 			image: handle,
-			markdown: `QRに格納した内容です。Enterで内容をコピーできます。\n\n\`\`\`text\n${payload}\n\`\`\``,
+			markdown: `Payload encoded in this QR code. Press Enter to copy it.\n\n\`\`\`text\n${payload}\n\`\`\``,
 		},
 		actions: [{ title: 'Copy QR image', run: 'copyImage', data: { handle } }],
 	};
@@ -50,13 +50,13 @@ function qrItem(type: string, description: string, payload: string, handle: stri
 export const actions = {
 	async copyImage(data: { handle?: string }) {
 		if (!data.handle) {
-			return { type: 'toast' as const, text: 'QR画像が見つかりません。もう一度 qr コマンドを実行してください。' };
+			return { type: 'toast' as const, text: 'QR image not found. Run the qr command again.' };
 		}
 		try {
 			await clipboard.write({ type: 'image', blob: data.handle });
 			return { type: 'toast' as const, text: 'QR image copied' };
 		} catch {
-			return { type: 'toast' as const, text: 'QR画像をコピーできませんでした。clipboard の許可を確認してください。' };
+			return { type: 'toast' as const, text: 'Could not copy the QR image. Check clipboard permission.' };
 		}
 	},
 };

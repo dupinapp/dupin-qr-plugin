@@ -6,15 +6,15 @@ function parseWifi(input) {
 	const ssid = values.ssid;
 	const password = values.password;
 	const securityValue = values.security ?? "WPA";
-	if (typeof ssid !== "string" || !ssid.trim()) throw new Error("Wi-FiのSSIDは必須です。例: qr wifi --ssid \"Cafe WiFi\" --password \"secret\"");
+	if (typeof ssid !== "string" || !ssid.trim()) throw new Error("Wi-Fi SSID is required. Example: qr wifi --ssid \"Cafe WiFi\" --password \"secret\"");
 	if (typeof securityValue !== "string" || ![
 		"WPA",
 		"WEP",
 		"nopass"
-	].includes(securityValue)) throw new Error("--security は WPA、WEP、nopass のいずれかです。");
+	].includes(securityValue)) throw new Error("--security must be WPA, WEP, or nopass.");
 	const security = securityValue;
-	if (security === "nopass" && password !== void 0) throw new Error("nopass のとき --password は指定しません。");
-	if (security !== "nopass" && (typeof password !== "string" || !password)) throw new Error(`${security} Wi-Fiにはパスワードが必要です。公開ネットワークの場合は --security nopass を指定してください。`);
+	if (security === "nopass" && password !== void 0) throw new Error("Do not provide --password when using nopass.");
+	if (security !== "nopass" && (typeof password !== "string" || !password)) throw new Error(`${security} Wi-Fi requires a password. For an open network, use --security nopass.`);
 	const hidden = values.hidden === true;
 	const credential = security === "nopass" ? "" : `P:${escapeWifiValue(password)};`;
 	const hiddenField = hidden ? "H:true;" : "";
@@ -29,15 +29,15 @@ function parseOptions(tokens) {
 	for (let i = 0; i < tokens.length; i++) {
 		const option = tokens[i];
 		if (option === "--hidden") {
-			if (values.hidden) throw new Error("--hidden は一度だけ指定できます。");
+			if (values.hidden) throw new Error("--hidden can only be specified once.");
 			values.hidden = true;
 			continue;
 		}
-		if (option !== "--ssid" && option !== "--password" && option !== "--security") throw new Error(`wifi の指定「${option}」は使えません。--ssid、--password、--security、--hidden を使ってください。`);
+		if (option !== "--ssid" && option !== "--password" && option !== "--security") throw new Error(`Unsupported Wi-Fi option: ${option}. Use --ssid, --password, --security, or --hidden.`);
 		const name = option.slice(2);
-		if (values[name] !== void 0) throw new Error(`${option} は一度だけ指定できます。`);
+		if (values[name] !== void 0) throw new Error(`${option} can only be specified once.`);
 		const value = tokens[++i];
-		if (value === void 0 || value.startsWith("--")) throw new Error(`${option} の値を入力してください。`);
+		if (value === void 0 || value.startsWith("--")) throw new Error(`Provide a value for ${option}.`);
 		values[name] = value;
 	}
 	return values;
@@ -83,7 +83,7 @@ function tokenize(input) {
 			active = true;
 		}
 	}
-	if (escaped || quote) throw new Error("wifi の値の引用符または \\ が閉じていません。SSIDやパスワードはダブルクォートで囲んでください。");
+	if (escaped || quote) throw new Error("Unclosed quote or trailing backslash. Quote SSIDs or passwords that contain spaces.");
 	if (active) result.push(token);
 	return result;
 }
@@ -101,25 +101,25 @@ function parseCommand(input) {
 	const context = match?.[2] ?? "";
 	if (type === "text") {
 		const payload = context.trim();
-		if (!payload) throw new Error("text の内容が空です。例: qr text こんにちは");
+		if (!payload) throw new Error("Text cannot be empty. Example: qr text Hello");
 		return {
 			type,
 			payload,
-			description: "テキスト"
+			description: "Text"
 		};
 	}
 	if (type === "url") return parseUrl(context);
 	if (type === "wifi") return parseWifi(context);
-	throw new Error("type が不明です。text、url、wifi のいずれかを指定してください。例: qr text こんにちは");
+	throw new Error("Unknown type. Choose text, url, or wifi. Example: qr text Hello");
 }
 function parseUrl(input) {
 	const payload = input.trim();
-	if (!payload) throw new Error("URLが空です。例: qr url https://example.com");
+	if (!payload) throw new Error("URL cannot be empty. Example: qr url https://example.com");
 	const parts = /^(https?):\/\/(\[[0-9a-f:.]+\]|[^/:?#\s@]+)(?::(\d+))?(?:[/?#][^\s]*)?$/i.exec(payload);
 	const host = parts?.[2];
 	const port = parts?.[3];
 	const validHost = !!host && (host.startsWith("[") || host === "localhost" || /^(?=.{1,253}$)(?:[\p{L}\p{N}](?:[\p{L}\p{N}-]{0,61}[\p{L}\p{N}])?)(?:\.(?:[\p{L}\p{N}](?:[\p{L}\p{N}-]{0,61}[\p{L}\p{N}])?))*\.?$/u.test(host));
-	if (!parts || !validHost || port !== void 0 && (+port < 1 || +port > 65535)) throw new Error("URLは http:// または https:// で始まる有効なURLを入力してください。");
+	if (!parts || !validHost || port !== void 0 && (+port < 1 || +port > 65535)) throw new Error("Enter a valid URL beginning with http:// or https://.");
 	return {
 		type: "url",
 		payload,
@@ -130,25 +130,25 @@ function helpItem() {
 	return {
 		title: "QR Code Generator",
 		subtitle: "qr <type> <content>",
-		text: "qr text こんにちは",
+		text: "qr text Hello from Dupin",
 		detail: { markdown: [
-			"QRをローカルで生成します。Enterで例のコマンドをコピーできます。",
+			"Generate QR codes locally. Press Enter to copy an example command.",
 			"",
-			"- `qr text <内容>` — 任意のテキスト",
-			"- `qr url https://example.com` — HTTPまたはHTTPS URL",
+			"- `qr text <content>` — Any text",
+			"- `qr url https://example.com` — An HTTP or HTTPS URL",
 			"- `qr wifi --ssid \"Cafe WiFi\" --password \"secret\" --security WPA`",
-			"- パスワードなしのWi-Fi: `qr wifi --ssid Guest --security nopass`",
-			"- 非公開ネットワーク: WPA/WEPに `--hidden` を追加",
+			"- Open Wi-Fi: `qr wifi --ssid Guest --security nopass`",
+			"- Hidden network: add `--hidden` for WPA or WEP",
 			"",
-			"Wi-FiのSSID・パスワードに空白がある場合は引用符で囲みます。引用符、`;`、`,`、`:`, `\\` はWi-Fi payload用にエスケープします。"
+			"Quote SSIDs and passwords that contain spaces. Wi-Fi payload values escape `\\`, `;`, `,`, `:` and `\"`."
 		].join("\n") }
 	};
 }
 function errorItem(message) {
 	return {
-		title: "QRを作成できません",
+		title: "QR could not be created",
 		subtitle: message,
-		text: "qr text こんにちは"
+		text: "qr text Hello from Dupin"
 	};
 }
 function utf8Length(text) {
@@ -1141,18 +1141,18 @@ async function search(query, _ctx) {
 	try {
 		command = parseCommand(input);
 	} catch (error) {
-		return [errorItem(error instanceof Error ? error.message : "入力を確認してください。")];
+		return [errorItem(error instanceof Error ? error.message : "Please check your input.")];
 	}
-	if (utf8Length(command.payload) > MAX_PAYLOAD_BYTES) return [errorItem("入力が長すぎます。QRにできるのはUTF-8で1,800バイトまでです。")];
+	if (utf8Length(command.payload) > MAX_PAYLOAD_BYTES) return [errorItem("Input is too long. QR codes support up to 1,800 UTF-8 bytes.")];
 	try {
 		const matrix = makeQr(command.payload);
 		const handle = await storeQrImage(command.type, command.payload, encodeTiff(matrix));
-		if (!handle) return [errorItem("QR画像を保存できませんでした。もう一度お試しください。")];
+		if (!handle) return [errorItem("Could not save the QR image. Please try again.")];
 		return [qrItem(command.type, command.description, command.payload, handle)];
 	} catch (error) {
 		const message = error instanceof Error ? error.message : "";
-		if (/code length|overflow|too large/i.test(message)) return [errorItem("QRに格納できる長さを超えました。入力を短くしてください。")];
-		return [errorItem("QR画像を作成できませんでした。入力形式と storage の許可を確認してください。")];
+		if (/code length|overflow|too large/i.test(message)) return [errorItem("Payload exceeds QR capacity. Shorten the input.")];
+		return [errorItem("Could not create the QR image. Check the input and storage permission.")];
 	}
 }
 function qrItem(type, description, payload, handle) {
@@ -1163,7 +1163,7 @@ function qrItem(type, description, payload, handle) {
 		image: handle,
 		detail: {
 			image: handle,
-			markdown: `QRに格納した内容です。Enterで内容をコピーできます。\n\n\`\`\`text\n${payload}\n\`\`\``
+			markdown: `Payload encoded in this QR code. Press Enter to copy it.\n\n\`\`\`text\n${payload}\n\`\`\``
 		},
 		actions: [{
 			title: "Copy QR image",
@@ -1175,7 +1175,7 @@ function qrItem(type, description, payload, handle) {
 const actions = { async copyImage(data) {
 	if (!data.handle) return {
 		type: "toast",
-		text: "QR画像が見つかりません。もう一度 qr コマンドを実行してください。"
+		text: "QR image not found. Run the qr command again."
 	};
 	try {
 		await clipboard.write({
@@ -1189,7 +1189,7 @@ const actions = { async copyImage(data) {
 	} catch {
 		return {
 			type: "toast",
-			text: "QR画像をコピーできませんでした。clipboard の許可を確認してください。"
+			text: "Could not copy the QR image. Check clipboard permission."
 		};
 	}
 } };

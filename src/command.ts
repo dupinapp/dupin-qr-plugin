@@ -15,24 +15,24 @@ export function parseCommand(input: string): ParsedInput {
 	const context = match?.[2] ?? '';
 	if (type === 'text') {
 		const payload = context.trim();
-		if (!payload) throw new Error('text の内容が空です。例: qr text こんにちは');
-		return { type, payload, description: 'テキスト' };
+		if (!payload) throw new Error('Text cannot be empty. Example: qr text Hello');
+		return { type, payload, description: 'Text' };
 	}
 	if (type === 'url') return parseUrl(context);
 	if (type === 'wifi') return parseWifi(context);
-	throw new Error('type が不明です。text、url、wifi のいずれかを指定してください。例: qr text こんにちは');
+	throw new Error('Unknown type. Choose text, url, or wifi. Example: qr text Hello');
 }
 
 function parseUrl(input: string): ParsedInput {
 	const payload = input.trim();
-	if (!payload) throw new Error('URLが空です。例: qr url https://example.com');
+	if (!payload) throw new Error('URL cannot be empty. Example: qr url https://example.com');
 	const parts = /^(https?):\/\/(\[[0-9a-f:.]+\]|[^/:?#\s@]+)(?::(\d+))?(?:[/?#][^\s]*)?$/i.exec(payload);
 	const host = parts?.[2];
 	const port = parts?.[3];
 	const validHost = !!host && (host.startsWith('[') || host === 'localhost' ||
 		/^(?=.{1,253}$)(?:[\p{L}\p{N}](?:[\p{L}\p{N}-]{0,61}[\p{L}\p{N}])?)(?:\.(?:[\p{L}\p{N}](?:[\p{L}\p{N}-]{0,61}[\p{L}\p{N}])?))*\.?$/u.test(host));
 	if (!parts || !validHost || (port !== undefined && (+port < 1 || +port > 65535))) {
-		throw new Error('URLは http:// または https:// で始まる有効なURLを入力してください。');
+		throw new Error('Enter a valid URL beginning with http:// or https://.');
 	}
 	return { type: 'url', payload, description: host };
 }
@@ -41,23 +41,23 @@ export function helpItem(): Item {
 	return {
 		title: 'QR Code Generator',
 		subtitle: 'qr <type> <content>',
-		text: 'qr text こんにちは',
+		text: 'qr text Hello from Dupin',
 		detail: { markdown: [
-			'QRをローカルで生成します。Enterで例のコマンドをコピーできます。',
+			'Generate QR codes locally. Press Enter to copy an example command.',
 			'',
-			'- `qr text <内容>` — 任意のテキスト',
-			'- `qr url https://example.com` — HTTPまたはHTTPS URL',
+			'- `qr text <content>` — Any text',
+			'- `qr url https://example.com` — An HTTP or HTTPS URL',
 			'- `qr wifi --ssid "Cafe WiFi" --password "secret" --security WPA`',
-			'- パスワードなしのWi-Fi: `qr wifi --ssid Guest --security nopass`',
-			'- 非公開ネットワーク: WPA/WEPに `--hidden` を追加',
+			'- Open Wi-Fi: `qr wifi --ssid Guest --security nopass`',
+			'- Hidden network: add `--hidden` for WPA or WEP',
 			'',
-			'Wi-FiのSSID・パスワードに空白がある場合は引用符で囲みます。引用符、`;`、`,`、`:`, `\\` はWi-Fi payload用にエスケープします。',
+			'Quote SSIDs and passwords that contain spaces. Wi-Fi payload values escape `\\`, `;`, `,`, `:` and `"`.',
 		].join('\n') },
 	};
 }
 
 export function errorItem(message: string): Item {
-	return { title: 'QRを作成できません', subtitle: message, text: 'qr text こんにちは' };
+	return { title: 'QR could not be created', subtitle: message, text: 'qr text Hello from Dupin' };
 }
 
 export function utf8Length(text: string): number {

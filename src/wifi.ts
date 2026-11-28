@@ -8,15 +8,15 @@ export function parseWifi(input: string): ParsedInput {
 	const password = values.password;
 	const securityValue = values.security ?? 'WPA';
 	if (typeof ssid !== 'string' || !ssid.trim()) {
-		throw new Error('Wi-FiのSSIDは必須です。例: qr wifi --ssid "Cafe WiFi" --password "secret"');
+		throw new Error('Wi-Fi SSID is required. Example: qr wifi --ssid "Cafe WiFi" --password "secret"');
 	}
 	if (typeof securityValue !== 'string' || !['WPA', 'WEP', 'nopass'].includes(securityValue)) {
-		throw new Error('--security は WPA、WEP、nopass のいずれかです。');
+		throw new Error('--security must be WPA, WEP, or nopass.');
 	}
 	const security = securityValue;
-	if (security === 'nopass' && password !== undefined) throw new Error('nopass のとき --password は指定しません。');
+	if (security === 'nopass' && password !== undefined) throw new Error('Do not provide --password when using nopass.');
 	if (security !== 'nopass' && (typeof password !== 'string' || !password)) {
-		throw new Error(`${security} Wi-Fiにはパスワードが必要です。公開ネットワークの場合は --security nopass を指定してください。`);
+		throw new Error(`${security} Wi-Fi requires a password. For an open network, use --security nopass.`);
 	}
 	const hidden = values.hidden === true;
 	const credential = security === 'nopass' ? '' : `P:${escapeWifiValue(password as string)};`;
@@ -30,17 +30,17 @@ function parseOptions(tokens: string[]): WifiOptions {
 	for (let i = 0; i < tokens.length; i++) {
 		const option = tokens[i];
 		if (option === '--hidden') {
-			if (values.hidden) throw new Error('--hidden は一度だけ指定できます。');
+			if (values.hidden) throw new Error('--hidden can only be specified once.');
 			values.hidden = true;
 			continue;
 		}
 		if (option !== '--ssid' && option !== '--password' && option !== '--security') {
-			throw new Error(`wifi の指定「${option}」は使えません。--ssid、--password、--security、--hidden を使ってください。`);
+			throw new Error(`Unsupported Wi-Fi option: ${option}. Use --ssid, --password, --security, or --hidden.`);
 		}
 		const name = option.slice(2);
-		if (values[name] !== undefined) throw new Error(`${option} は一度だけ指定できます。`);
+		if (values[name] !== undefined) throw new Error(`${option} can only be specified once.`);
 		const value = tokens[++i];
-		if (value === undefined || value.startsWith('--')) throw new Error(`${option} の値を入力してください。`);
+		if (value === undefined || value.startsWith('--')) throw new Error(`Provide a value for ${option}.`);
 		values[name] = value;
 	}
 	return values;
@@ -67,7 +67,7 @@ function tokenize(input: string): string[] {
 			if (active) { result.push(token); token = ''; active = false; }
 		} else { token += char; active = true; }
 	}
-	if (escaped || quote) throw new Error('wifi の値の引用符または \\ が閉じていません。SSIDやパスワードはダブルクォートで囲んでください。');
+	if (escaped || quote) throw new Error('Unclosed quote or trailing backslash. Quote SSIDs or passwords that contain spaces.');
 	if (active) result.push(token);
 	return result;
 }

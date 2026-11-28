@@ -26,12 +26,12 @@
 					{
 						"actions": [
 							{
-								"copy": "qr text こんにちは",
+								"copy": "qr text Hello from Dupin",
 								"title": "Copy"
 							}
 						],
 						"detail": {
-							"markdown": "QRをローカルで生成します。Enterで例のコマンドをコピーできます。\n\n- `qr text <内容>` — 任意のテキスト\n- `qr url https://example.com` — HTTPまたはHTTPS URL\n- `qr wifi --ssid \"Cafe WiFi\" --password \"secret\" --security WPA`\n- パスワードなしのWi-Fi: `qr wifi --ssid Guest --security nopass`\n- 非公開ネットワーク: WPA/WEPに `--hidden` を追加\n\nWi-FiのSSID・パスワードに空白がある場合は引用符で囲みます。引用符、`;`、`,`、`:`, `\\` はWi-Fi payload用にエスケープします。"
+							"markdown": "Generate QR codes locally. Press Enter to copy an example command.\n\n- `qr text <content>` — Any text\n- `qr url https://example.com` — An HTTP or HTTPS URL\n- `qr wifi --ssid \"Cafe WiFi\" --password \"secret\" --security WPA`\n- Open Wi-Fi: `qr wifi --ssid Guest --security nopass`\n- Hidden network: add `--hidden` for WPA or WEP\n\nQuote SSIDs and passwords that contain spaces. Wi-Fi payload values escape `\\`, `;`, `,`, `:` and `\"`."
 						},
 						"id": "#0",
 						"subtitle": "qr <type> <content>",
@@ -63,11 +63,11 @@
 						],
 						"detail": {
 							"image": "dddcae3f53c45f711c95cc8100a80ac1ef86af031116ada1473a33721f667dc6",
-							"markdown": "QRに格納した内容です。Enterで内容をコピーできます。\n\n```text\nこんにちは Dupin\n```"
+							"markdown": "Payload encoded in this QR code. Press Enter to copy it.\n\n```text\nこんにちは Dupin\n```"
 						},
 						"id": "#0",
 						"image": "dddcae3f53c45f711c95cc8100a80ac1ef86af031116ada1473a33721f667dc6",
-						"subtitle": "テキスト",
+						"subtitle": "Text",
 						"title": "TEXT QR Code"
 					}
 				],
@@ -118,7 +118,7 @@
 						],
 						"detail": {
 							"image": "e9ea11b046804d79d13250384a7dcf338a44c4b6d81a5800856ac72ae87cf175",
-							"markdown": "QRに格納した内容です。Enterで内容をコピーできます。\n\n```text\nWIFI:T:WPA;S:Cafe\\; WiFi\\: 5G;P:p\\,ass\\\"word;H:true;;\n```"
+							"markdown": "Payload encoded in this QR code. Press Enter to copy it.\n\n```text\nWIFI:T:WPA;S:Cafe\\; WiFi\\: 5G;P:p\\,ass\\\"word;H:true;;\n```"
 						},
 						"id": "#0",
 						"image": "e9ea11b046804d79d13250384a7dcf338a44c4b6d81a5800856ac72ae87cf175",
@@ -157,7 +157,7 @@
 						],
 						"detail": {
 							"image": "27c15364e92fe06bc950381f5a172cf2fdc3d17570bcac458f53ca5b0d61ed22",
-							"markdown": "QRに格納した内容です。Enterで内容をコピーできます。\n\n```text\nWIFI:T:WPA;S:Cafe\\; WiFi;P:p\\,ass\\\"word;H:true;;\n```"
+							"markdown": "Payload encoded in this QR code. Press Enter to copy it.\n\n```text\nWIFI:T:WPA;S:Cafe\\; WiFi;P:p\\,ass\\\"word;H:true;;\n```"
 						},
 						"id": "#0",
 						"image": "27c15364e92fe06bc950381f5a172cf2fdc3d17570bcac458f53ca5b0d61ed22",
@@ -196,7 +196,7 @@
 						],
 						"detail": {
 							"image": "4917c039bb24fcd24549f06b985626dd47c38ee422f862505a980f187727a4f8",
-							"markdown": "QRに格納した内容です。Enterで内容をコピーできます。\n\n```text\nWIFI:T:nopass;S:Guest;;\n```"
+							"markdown": "Payload encoded in this QR code. Press Enter to copy it.\n\n```text\nWIFI:T:nopass;S:Guest;;\n```"
 						},
 						"id": "#0",
 						"image": "4917c039bb24fcd24549f06b985626dd47c38ee422f862505a980f187727a4f8",
