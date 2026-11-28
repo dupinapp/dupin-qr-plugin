@@ -1,0 +1,42 @@
+{
+	"name": "dupin-qr",
+	"version": "1.0.0",
+	"private": false,
+	"description": "Generate QR codes locally from Dupin search",
+	"keywords": [
+		"dupin-extension",
+		"qr",
+		"qrcode"
+	],
+	"license": "MIT",
+	"files": ["dist/", "README.md", "THIRD_PARTY_NOTICES.md"],
+	"source": "src/main.ts",
+	"scripts": {
+		"build": "rolldown --config rolldown.config.ts",
+		"check": "dupin ext check .",
+		"test": "dupin ext test ."
+	},
+	"devDependencies": {
+		"rolldown": "1.0.0-rc.1",
+		"typescript": "5.9.3"
+	},
+	"dupin": {
+		"title": "QR Code Generator",
+		"keyword": "qr",
+		"icon": "sf:qrcode",
+		"main": "dist/main.js",
+		"emptyQuery": true,
+		"capabilities": {
+			"storage": {
+				"quotaBytes": 8388608,
+				"retentionDays": 30
+			},
+			"clipboard": [
+				"write"
+			]
+		}
+	},
+	"dependencies": {
+		"nayuki-qr-code-generator": "1.8.0"
+	}
+}

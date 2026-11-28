@@ -1,0 +1,112 @@
+{
+	"fixture": 1,
+	"description": "Invalid types, URLs and incomplete Wi-Fi options return actionable rows instead of failing.",
+	"environment": {
+		"now": "2026-11-28T00:00:00Z",
+		"seed": 1,
+		"locale": "ja-JP",
+		"timeZone": "Asia/Tokyo",
+		"theme": "dark",
+		"window": {
+			"width": 680,
+			"scale": 2
+		}
+	},
+	"steps": [
+		{
+			"query": "unknown something",
+			"expect": {
+				"rows": [
+					{
+						"actions": [
+							{
+								"copy": "qr text こんにちは",
+								"title": "Copy"
+							}
+						],
+						"id": "#0",
+						"subtitle": "type が不明です。text、url、wifi のいずれかを指定してください。例: qr text こんにちは",
+						"title": "QRを作成できません"
+					}
+				],
+				"selected": 0
+			}
+		},
+		{
+			"query": "url ftp://example.com",
+			"expect": {
+				"rows": [
+					{
+						"actions": [
+							{
+								"copy": "qr text こんにちは",
+								"title": "Copy"
+							}
+						],
+						"id": "#0",
+						"subtitle": "URLは http:// または https:// で始まる有効なURLを入力してください。",
+						"title": "QRを作成できません"
+					}
+				],
+				"selected": 0
+			}
+		},
+		{
+			"query": "wifi --password secret",
+			"expect": {
+				"rows": [
+					{
+						"actions": [
+							{
+								"copy": "qr text こんにちは",
+								"title": "Copy"
+							}
+						],
+						"id": "#0",
+						"subtitle": "Wi-FiのSSIDは必須です。例: qr wifi --ssid \"Cafe WiFi\" --password \"secret\"",
+						"title": "QRを作成できません"
+					}
+				],
+				"selected": 0
+			}
+		},
+		{
+			"query": "wifi --ssid Cafe --security WPA",
+			"expect": {
+				"rows": [
+					{
+						"actions": [
+							{
+								"copy": "qr text こんにちは",
+								"title": "Copy"
+							}
+						],
+						"id": "#0",
+						"subtitle": "WPA Wi-Fiにはパスワードが必要です。公開ネットワークの場合は --security nopass を指定してください。",
+						"title": "QRを作成できません"
+					}
+				],
+				"selected": 0
+			}
+		},
+		{
+			"query": "wifi --ssid Guest --password secret --security nopass",
+			"expect": {
+				"rows": [
+					{
+						"actions": [
+							{
+								"copy": "qr text こんにちは",
+								"title": "Copy"
+							}
+						],
+						"id": "#0",
+						"subtitle": "nopass のとき --password は指定しません。",
+						"title": "QRを作成できません"
+					}
+				],
+				"selected": 0
+			}
+		}
+	]
+}

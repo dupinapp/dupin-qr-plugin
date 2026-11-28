@@ -1,0 +1,19 @@
+declare module 'dupin' {
+	export interface Item {
+		title: string;
+		subtitle?: string;
+		text?: string;
+		image?: string;
+		detail?: { image?: string; markdown?: string };
+		actions?: { title: string; run: string; data?: unknown }[];
+	}
+	export interface SearchContext { limit: number }
+	export const storage: {
+		list(options?: { before?: string; limit?: number }): Promise<{ records: { id: string }[]; next?: string }>;
+		delete(id: string): Promise<boolean>;
+		put(data: unknown, options?: { blobs?: ArrayBufferView[] }): Promise<{ blobs: { handle: string }[] }>;
+	};
+	export const clipboard: {
+		write(clip: { type: 'image'; blob: string }): Promise<void>;
+	};
+}
