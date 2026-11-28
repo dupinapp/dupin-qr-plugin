@@ -1,6 +1,6 @@
 {
 	"name": "dupin-qr",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"private": false,
 	"description": "Generate QR codes locally from Dupin search",
 	"keywords": [
@@ -9,7 +9,11 @@
 		"qrcode"
 	],
 	"license": "MIT",
-	"files": ["dist/", "README.md", "THIRD_PARTY_NOTICES.md"],
+	"files": [
+		"dist/",
+		"README.md",
+		"THIRD_PARTY_NOTICES.md"
+	],
 	"source": "src/main.ts",
 	"scripts": {
 		"build": "rolldown --config rolldown.config.ts",
