@@ -2,6 +2,12 @@
 
 Generate a local QR code from Dupin with `qr <type> <content>`. Typing `qr` shows help. QR data and images stay on the device; the extension makes no network requests and declares no network capability. It stores a TIFF for Dupin's preview and a PNG for clipboard copying.
 
+## Install
+
+```sh
+dupin ext install github:tanahiro2010/dupin-qr-plugin
+```
+
 ## Commands
 
 ```text
